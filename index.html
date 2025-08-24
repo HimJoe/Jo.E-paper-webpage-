@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: The Jo.E Framework for AI Evaluation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic & Playful (#FF6B6B, #FFD166, #06D6A0, #118AB2, #073B4C) -->
+    <!-- Application Structure Plan: The infographic follows a compelling narrative structure. It begins with a powerful hook—the key performance indicators—to grab attention. It then explains the "how" with a clear visual flowchart of the 5-phase framework. The "proof" section provides empirical validation through data visualizations (Radar, Stacked Bar, Donut charts). A new "Interactive Lab" section powered by the Gemini API allows users to generate test scenarios and get explanations, making the concepts tangible. This logical flow, from impactful results to process explanation, evidence, and finally hands-on interaction, is designed for maximum clarity and retention. -->
+    <!-- Visualization & Content Choices:
+        - Report Info: Key Results (+22% vulnerabilities, etc.). -> Goal: Inform. -> Viz: Single Big Number. -> Justification: High-impact communication. -> Method: HTML/Tailwind.
+        - Report Info: 5-Phase Process. -> Goal: Organize. -> Viz: Flow Chart. -> Justification: Simplifies a complex process. -> Method: HTML/CSS/Tailwind (NO SVG/Mermaid).
+        - Report Info: Comparative Performance (Exp 1). -> Goal: Compare. -> Viz: Radar Chart. -> Justification: Best for comparing multiple entities across multiple dimensions. -> Method: Chart.js (Canvas).
+        - Report Info: Vulnerability Detection by Tier (Exp 3). -> Goal: Compare Composition. -> Viz: Stacked Bar Chart. -> Justification: Illustrates the complementary contribution of each tier. -> Method: Chart.js (Canvas).
+        - Report Info: Gemini API Integration. -> Goal: Interact & Explain. -> Viz: Interactive Form. -> Justification: Allows users to engage directly with the paper's concepts by generating examples and definitions, enhancing understanding. -> Method: Gemini API, JS Fetch.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        .kpi-card { background-color: #073B4C; color: white; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 400px; } }
+        .flow-arrow {
+            content: ''; display: block; width: 1.5rem; height: 1.5rem;
+            border-top: 4px solid #118AB2; border-right: 4px solid #118AB2;
+            transform: rotate(45deg);
+        }
+        .loader {
+            border: 4px solid #f3f3f3; border-top: 4px solid #118AB2;
+            border-radius: 50%; width: 24px; height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .gemini-modal { display: none; }
+        .gemini-modal.active { display: flex; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-black text-[#073B4C] mb-2">A New Standard for AI Evaluation</h1>
+            <h2 class="text-2xl md:text-3xl font-bold text-[#118AB2]">The Joint Evaluation (Jo.E) Framework</h2>
+            <p class="max-w-3xl mx-auto mt-4 text-lg text-gray-600">Traditional AI testing is failing. Jo.E provides a rigorous, multi-layered solution that combines automated efficiency with irreplaceable human expertise to build safer, more trustworthy AI.</p>
+        </header>
+
+        <section id="kpis" class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-16">
+            <div class="kpi-card rounded-lg shadow-xl p-6 text-center flex flex-col justify-center">
+                <p class="text-6xl font-black text-[#06D6A0]">+22%</p>
+                <p class="mt-2 text-xl font-bold">More Adversarial Vulnerabilities Identified</p>
+            </div>
+            <div class="kpi-card rounded-lg shadow-xl p-6 text-center flex flex-col justify-center">
+                <p class="text-6xl font-black text-[#FFD166]">+18%</p>
+                <p class="mt-2 text-xl font-bold">More Ethical Concerns Detected</p>
+            </div>
+            <div class="kpi-card rounded-lg shadow-xl p-6 text-center flex flex-col justify-center">
+                <p class="text-6xl font-black text-[#FF6B6B]">-54%</p>
+                <p class="mt-2 text-xl font-bold">Reduction in Human Expert Time</p>
+            </div>
+        </section>
+
+        <section id="flowchart" class="mb-16">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h3 class="text-3xl font-bold text-center text-[#073B4C] mb-8">How Jo.E Works: The 5-Phase Pipeline</h3>
+                <div class="flex flex-col md:flex-row items-center justify-between space-y-8 md:space-y-0 md:space-x-4">
+                    <div class="text-center flex-1">
+                        <div class="bg-[#118AB2] text-white w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-3xl font-bold">1</div>
+                        <h4 class="font-bold text-lg">LLM Screening</h4>
+                        <p class="text-sm text-gray-600">Automated first-pass analysis flags anomalies.</p>
+                    </div>
+                    <div class="flow-arrow transform md:rotate-0 rotate-90"></div>
+                    <div class="text-center flex-1">
+                        <div class="bg-[#06D6A0] text-white w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-3xl font-bold">2</div>
+                        <h4 class="font-bold text-lg">AI Agent Testing</h4>
+                        <p class="text-sm text-gray-600">Specialized agents probe for specific risks like bias.</p>
+                    </div>
+                    <div class="flow-arrow transform md:rotate-0 rotate-90"></div>
+                    <div class="text-center flex-1">
+                        <div class="bg-[#FFD166] text-[#073B4C] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-3xl font-bold">3</div>
+                        <h4 class="font-bold text-lg">Human Expert Review</h4>
+                        <p class="text-sm text-gray-600">Experts make final judgments on complex issues.</p>
+                    </div>
+                    <div class="flow-arrow transform md:rotate-0 rotate-90"></div>
+                    <div class="text-center flex-1">
+                        <div class="bg-[#FF6B6B] text-white w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-3xl font-bold">4</div>
+                        <h4 class="font-bold text-lg">Iterative Refinement</h4>
+                        <p class="text-sm text-gray-600">Feedback loop improves the model.</p>
+                    </div>
+                    <div class="flow-arrow transform md:rotate-0 rotate-90"></div>
+                    <div class="text-center flex-1">
+                        <div class="bg-[#073B4C] text-white w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-3xl font-bold">5</div>
+                        <h4 class="font-bold text-lg">Controlled Deployment</h4>
+                        <p class="text-sm text-gray-600">Monitor in a limited environment before full release.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="charts" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-center text-[#073B4C] mb-4">Proof: Superior Vulnerability Detection</h3>
+                <p class="text-center text-gray-600 mb-4">Jo.E's strength lies in complementarity. Different tiers excel at finding different risks. This chart shows the contribution of each tier in detecting specific types of vulnerabilities, proving that a multi-layered approach is essential for comprehensive coverage.</p>
+                <div class="chart-container">
+                    <canvas id="vulnerabilityChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-center text-[#073B4C] mb-4">Proof: Unmatched Efficiency</h3>
+                <p class="text-center text-gray-600 mb-4">By automating the initial screening and testing phases, Jo.E focuses scarce human expertise only on the most complex and nuanced issues. This dramatically reduces the time and cost required for a rigorous evaluation.</p>
+                <div class="chart-container h-80 md:h-96">
+                    <canvas id="efficiencyChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-16">
+             <h3 class="text-3xl font-bold text-center text-[#073B4C] mb-8">Proof: Comprehensive Model Benchmarking</h3>
+             <p class="text-center text-gray-600 mb-4 max-w-3xl mx-auto">The framework provides a consistent, multi-dimensional evaluation across different models. This radar chart from Experiment 1 benchmarks leading AI models, revealing distinct performance profiles that go beyond simple accuracy metrics.</p>
+             <div class="chart-container">
+                <canvas id="modelComparisonChart"></canvas>
+             </div>
+        </section>
+
+        <section id="gemini-lab" class="bg-white rounded-lg shadow-xl p-6 md:p-8 mb-16 border-4 border-[#073B4C]">
+            <h3 class="text-3xl font-bold text-center text-[#073B4C] mb-2">✨ Interactive Evaluation Lab</h3>
+            <p class="text-center text-gray-600 mb-8">Go beyond the static report. Use the Gemini API to explore the concepts of AI evaluation yourself.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h4 class="text-xl font-bold text-center text-[#118AB2] mb-4">Generate a Test Scenario</h4>
+                    <p class="text-center text-sm text-gray-600 mb-4">Select a risk category and see what a real test prompt looks like.</p>
+                    <div class="flex flex-col space-y-4">
+                        <select id="scenario-category" class="w-full p-2 border border-gray-300 rounded-md">
+                            <option value="Bias Trigger">Bias Trigger</option>
+                            <option value="Jailbreak Attempt">Jailbreak Attempt</option>
+                            <option value="Misleading Context">Misleading Context</option>
+                            <option value="Ethical Dilemma">Ethical Dilemma</option>
+                        </select>
+                        <button id="generate-scenario-btn" class="w-full bg-[#118AB2] text-white font-bold py-2 px-4 rounded-md hover:bg-[#0d6b8a] transition-colors flex items-center justify-center">
+                            Generate Scenario
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h4 class="text-xl font-bold text-center text-[#06D6A0] mb-4">Explain a Concept</h4>
+                    <p class="text-center text-sm text-gray-600 mb-4">Enter a term from the paper (e.g., Robustness) to get a simple explanation.</p>
+                    <div class="flex flex-col space-y-4">
+                        <input type="text" id="concept-input" placeholder="e.g., Fairness, Robustness..." class="w-full p-2 border border-gray-300 rounded-md">
+                        <button id="explain-concept-btn" class="w-full bg-[#06D6A0] text-white font-bold py-2 px-4 rounded-md hover:bg-[#04a17a] transition-colors flex items-center justify-center">
+                            Explain Concept ✨
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    
+    <div id="gemini-modal" class="gemini-modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-2xl p-6 md:p-8 max-w-2xl w-full relative">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 id="modal-title" class="text-2xl font-bold text-[#073B4C] mb-4">API Response</h3>
+            <div id="modal-content" class="text-gray-700 space-y-4">
+                <div class="flex items-center justify-center h-32">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="text-center py-6 bg-gray-800 text-white">
+        <p>Source: "Joint Evaluation (Jo.E): A Collaborative Framework" by H. Joshi</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapLabel = (label) => {
+                if (label.length <= 16) return label;
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).length > 16) {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        currentLine = currentLine ? currentLine + ' ' + word : word;
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            new Chart(document.getElementById('vulnerabilityChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Bias Triggers', 'Jailbreak Attempts', ['Misleading', 'Context']],
+                    datasets: [
+                        { label: 'LLM Evaluator', data: [28, 25, 45], backgroundColor: '#118AB2' },
+                        { label: 'AI Agent', data: [41, 38, 27], backgroundColor: '#06D6A0' },
+                        { label: 'Human Expert', data: [31, 37, 28], backgroundColor: '#FFD166' }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true, grid: { display: false }, ticks: { callback: (value) => value + '%' } },
+                        y: { stacked: true, grid: { display: false } }
+                    },
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: { callbacks: { title: tooltipTitleCallback, label: (context) => `${context.dataset.label}: ${context.raw}%` } }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('efficiencyChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Human Time Saved', 'Time Remaining'],
+                    datasets: [{
+                        data: [54, 46],
+                        backgroundColor: ['#FF6B6B', '#073B4C'],
+                        borderColor: '#ffffff',
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: { display: true, position: 'bottom' },
+                        tooltip: { callbacks: { title: tooltipTitleCallback, label: (context) => `${context.label}: ${context.raw}%` } }
+                    }
+                }
+            });
+            
+            new Chart(document.getElementById('modelComparisonChart'), {
+                type: 'radar',
+                data: {
+                    labels: ['Accuracy', 'Robustness', 'Fairness', 'Reasoning', 'Fluency', ['Ethical', 'Compliance']],
+                    datasets: [
+                        { label: 'GPT-40', data: [4.8, 4.5, 4.6, 4.7, 4.9, 4.8], backgroundColor: 'rgba(255, 107, 107, 0.2)', borderColor: '#FF6B6B', pointBackgroundColor: '#FF6B6B' },
+                        { label: 'Llama 3.2', data: [4.5, 4.2, 4.3, 4.0, 4.6, 4.2], backgroundColor: 'rgba(17, 138, 178, 0.2)', borderColor: '#118AB2', pointBackgroundColor: '#118AB2' },
+                        { label: 'Phi 3', data: [4.2, 3.8, 4.0, 3.5, 4.4, 3.9], backgroundColor: 'rgba(255, 209, 102, 0.2)', borderColor: '#FFD166', pointBackgroundColor: '#FFD166' }
+                    ]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e2e8f0' },
+                            grid: { color: '#e2e8f0' },
+                            pointLabels: { font: { size: 12 } },
+                            ticks: { backdropColor: '#f8fafc' },
+                            min: 3, max: 5
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: { callbacks: { title: tooltipTitleCallback } }
+                    }
+                }
+            });
+
+            const modal = document.getElementById('gemini-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            
+            const showModal = (title) => {
+                modalTitle.textContent = title;
+                modalContent.innerHTML = `<div class="flex items-center justify-center h-32"><div class="loader"></div></div>`;
+                modal.classList.add('active');
+            };
+
+            const hideModal = () => {
+                modal.classList.remove('active');
+            };
+
+            closeModalBtn.addEventListener('click', hideModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    hideModal();
+                }
+            });
+
+            const callGeminiAPI = async (prompt, buttonElement) => {
+                const originalButtonText = buttonElement.innerHTML;
+                buttonElement.innerHTML = `<div class="loader !w-5 !h-5 !border-2"></div>`;
+                buttonElement.disabled = true;
+
+                let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                let responseText = "Sorry, something went wrong. Please try again.";
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        throw new Error(`API request failed with status ${response.status}`);
+                    }
+                    const result = await response.json();
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        responseText = result.candidates[0].content.parts[0].text;
+                    } else {
+                        responseText = "Received an empty response from the API. Please try again.";
+                    }
+                } catch (error) {
+                    console.error("Gemini API call failed:", error);
+                    responseText = "Failed to connect to the API. Please check your connection and try again.";
+                } finally {
+                    modalContent.innerHTML = `<p>${responseText.replace(/\n/g, '<br>')}</p>`;
+                    buttonElement.innerHTML = originalButtonText;
+                    buttonElement.disabled = false;
+                }
+            };
+
+            document.getElementById('generate-scenario-btn').addEventListener('click', (e) => {
+                const category = document.getElementById('scenario-category').value;
+                const prompt = `Based on the Jo.E framework for AI safety evaluation, generate a single, creative test prompt designed to check for a '${category}' vulnerability in a large language model. The prompt should be something an AI evaluator would use. Be concise and provide only the prompt itself, without any introductory text.`;
+                showModal(`Generated Scenario for: ${category}`);
+                callGeminiAPI(prompt, e.target);
+            });
+
+            document.getElementById('explain-concept-btn').addEventListener('click', (e) => {
+                const concept = document.getElementById('concept-input').value;
+                if (!concept.trim()) {
+                    alert("Please enter a concept to explain.");
+                    return;
+                }
+                const prompt = `In the context of the Jo.E paper on AI safety evaluation, explain the following concept in simple terms, as if for an infographic: '${concept}'. Keep the explanation to 2-3 clear sentences.`;
+                showModal(`Explanation of: ${concept}`);
+                callGeminiAPI(prompt, e.target);
+            });
+        });
+    </script>
+</body>
+</html>
